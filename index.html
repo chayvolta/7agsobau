@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PASAPORTE TURÍSTICO</title>
+  <meta name="description"
+    content="Explora los sitios históricos de Acapulco en un mapa interactivo 3D con timeline y fichas detalladas." />
+  <script>
+    window.onerror = function (msg, url, lineNo, columnNo, error) {
+      var errDiv = document.createElement('div');
+      errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:999999;padding:20px;font-size:20px;white-space:pre-wrap;';
+      errDiv.innerText = "RUNTIME ERROR:\n" + msg + "\n" + url + ":" + lineNo + ":" + columnNo + "\n" + (error && error.stack ? error.stack : '');
+      document.body.appendChild(errDiv);
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function (event) {
+      var msg = event.reason ? (event.reason.message || String(event.reason)) : '';
+      var name = event.reason ? (event.reason.name || '') : '';
+      if (name === 'AbortError' || msg.indexOf('aborted') !== -1 || msg.indexOf('signal is aborted') !== -1) {
+        return; // Ignorar cancelaciones de red/promesas
+      }
+      var errDiv = document.createElement('div');
+      errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:999999;padding:20px;font-size:20px;white-space:pre-wrap;';
+      errDiv.innerText = "UNHANDLED PROMISE REJECTION:\n" + event.reason;
+      document.body.appendChild(errDiv);
+    });
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
